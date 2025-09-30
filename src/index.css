@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Glassmorphism effect */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+}
+
+/* Cloud animations */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  opacity: 0.8;
+  animation: cloudFloat 20s infinite linear;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+}
+
+.cloud-1 {
+  width: 80px;
+  height: 25px;
+  top: 20%;
+  left: -100px;
+  animation-duration: 25s;
+}
+
+.cloud-1::before {
+  top: -15px;
+  left: 10px;
+  width: 50px;
+  height: 50px;
+}
+
+.cloud-1::after {
+  top: -20px;
+  left: 25px;
+  width: 40px;
+  height: 40px;
+}
+
+.cloud-2 {
+  width: 60px;
+  height: 20px;
+  top: 35%;
+  left: -80px;
+  animation-duration: 30s;
+}
+
+.cloud-2::before {
+  top: -10px;
+  left: 15px;
+  width: 35px;
+  height: 35px;
+}
+
+.cloud-2::after {
+  top: -15px;
+  left: 20px;
+  width: 25px;
+  height: 25px;
+}
+
+.cloud-3 {
+  width: 100px;
+  height: 30px;
+  top: 15%;
+  left: -120px;
+  animation-duration: 35s;
+}
+
+.cloud-3::before {
+  top: -20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+}
+
+.cloud-3::after {
+  top: -25px;
+  left: 35px;
+  width: 50px;
+  height: 50px;
+}
+
+.cloud-4 {
+  width: 70px;
+  height: 22px;
+  top: 45%;
+  left: -90px;
+  animation-duration: 28s;
+}
+
+.cloud-4::before {
+  top: -12px;
+  left: 12px;
+  width: 45px;
+  height: 45px;
+}
+
+.cloud-4::after {
+  top: -18px;
+  left: 22px;
+  width: 30px;
+  height: 30px;
+}
+
+@keyframes cloudFloat {
+  from {
+    transform: translateX(-100px);
+  }
+  to {
+    transform: translateX(calc(100vw + 100px));
+  }
+}
+
+/* Falling Leaves Animation */
+.leaf {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(45deg, #22c55e, #16a34a);
+  border-radius: 0 100% 0 100%;
+  animation: leafFall 8s infinite linear;
+  opacity: 0.8;
+}
+
+.leaf::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 8px;
+  background: #15803d;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.leaf-1 {
+  left: 10%;
+  animation-duration: 6s;
+  animation-delay: 0s;
+}
+
+.leaf-2 {
+  left: 25%;
+  animation-duration: 8s;
+  animation-delay: 2s;
+  transform: scale(0.8);
+}
+
+.leaf-3 {
+  left: 45%;
+  animation-duration: 7s;
+  animation-delay: 4s;
+  transform: scale(1.2);
+}
+
+.leaf-4 {
+  left: 65%;
+  animation-duration: 9s;
+  animation-delay: 1s;
+  transform: scale(0.9);
+}
+
+.leaf-5 {
+  left: 80%;
+  animation-duration: 6.5s;
+  animation-delay: 3s;
+  transform: scale(1.1);
+}
+
+.leaf-6 {
+  left: 90%;
+  animation-duration: 7.5s;
+  animation-delay: 5s;
+  transform: scale(0.7);
+}
+
+@keyframes leafFall {
+  0% {
+    top: -20px;
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(10px) rotate(90deg);
+  }
+  50% {
+    transform: translateX(-5px) rotate(180deg);
+  }
+  75% {
+    transform: translateX(15px) rotate(270deg);
+  }
+  100% {
+    top: 100vh;
+    transform: translateX(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Star animations */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+.star-1 { top: 20%; left: 10%; animation-delay: 0s; }
+.star-2 { top: 30%; left: 20%; animation-delay: 0.5s; }
+.star-3 { top: 15%; left: 40%; animation-delay: 1s; }
+.star-4 { top: 25%; left: 60%; animation-delay: 1.5s; }
+.star-5 { top: 35%; left: 80%; animation-delay: 0.3s; }
+.star-6 { top: 45%; left: 15%; animation-delay: 0.8s; }
+.star-7 { top: 40%; left: 50%; animation-delay: 1.2s; }
+.star-8 { top: 50%; left: 75%; animation-delay: 1.8s; }
+
+@keyframes twinkle {
+  0% { opacity: 0.3; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animation-delay-300 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+.animation-delay-600 {
+  animation-delay: 0.6s;
+  opacity: 0;
+}
+
+/* Package card hover effect */
+.package-card:hover {
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+}
+
+/* Loading animations */
+.airplane-fly {
+  animation: fly 2s ease-in-out infinite;
+}
+
+@keyframes fly {
+  0%, 100% { transform: translateX(-10px) translateY(0px); }
+  50% { transform: translateX(10px) translateY(-5px); }
+}
+
+.loading-dot-1 { animation-delay: 0s; }
+.loading-dot-2 { animation-delay: 0.2s; }
+.loading-dot-3 { animation-delay: 0.4s; }
+
+/* Pulse animation for chat button */
+.pulse-animation {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* Responsive design improvements */
+@media (max-width: 768px) {
+  .cloud {
+    display: none;
+  }
+  
+  .glassmorphism {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Line clamp utility for blog excerpts */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
